@@ -1,0 +1,337 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   HASI PANEL STORE — Global Theme with CSS Variables
+   Supports 7 premium themes via CSS variables on <html>.
+   ThemeProvider sets the variables at runtime; these are
+   fallback defaults that match the 'midnight' theme.
+   ============================================================ */
+
+:root {
+  --hps-bg: #060d1f;
+  --hps-surface: #0c1830;
+  --hps-surface-2: #081225;
+  --hps-border: #1e3a5f;
+  --hps-text: #e2e8f0;
+  --hps-text-muted: #94a3b8;
+  --hps-text-dim: #475569;
+  --hps-primary: #3b82f6;
+  --hps-primary-rgb: 59,130,246;
+  --hps-success: #06b6d4;
+  --hps-danger: #f43f5e;
+  --hps-input-bg: #050b1a;
+  --hps-input-border: #1e3a5f;
+  --hps-shadow: rgba(0,0,0,0.5);
+  --hps-ambient-1: rgba(59,130,246,0.12);
+  --hps-ambient-2: rgba(6,182,212,0.08);
+  --hps-overlay: rgba(5,11,26,0.85);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+body {
+  margin: 0;
+  background-color: var(--hps-bg);
+  color: var(--hps-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Headings use Sora for a premium display feel */
+.font-display {
+  font-family: 'Sora', 'Inter', sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--hps-surface-2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--hps-border);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--hps-text-dim);
+}
+
+/* ===== Reusable utility layers ===== */
+@layer components {
+  /* Glass card surface used across the whole store */
+  .hps-card {
+    @apply rounded-2xl backdrop-blur-xl;
+    background-color: color-mix(in srgb, var(--hps-surface) 70%, transparent);
+    border: 1px solid color-mix(in srgb, var(--hps-border) 50%, transparent);
+  }
+
+  /* Primary gradient button */
+  .hps-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+    background: linear-gradient(to right, var(--hps-primary), color-mix(in srgb, var(--hps-primary) 85%, white));
+    color: var(--hps-bg);
+    box-shadow: 0 4px 20px rgba(var(--hps-primary-rgb), 0.2);
+  }
+  .hps-btn-primary:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 4px 20px rgba(var(--hps-primary-rgb), 0.35);
+  }
+
+  /* Outline / secondary button */
+  .hps-btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+    border: 1px solid var(--hps-border);
+    background: transparent;
+    color: var(--hps-text);
+  }
+  .hps-btn-outline:hover {
+    border-color: var(--hps-primary);
+    background: rgba(var(--hps-primary-rgb), 0.1);
+    color: var(--hps-primary);
+  }
+
+  /* Purchase / CTA button (success accent) */
+  .hps-btn-buy {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-all active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+    background: linear-gradient(to right, var(--hps-success), color-mix(in srgb, var(--hps-success) 80%, var(--hps-primary)));
+    color: var(--hps-bg);
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--hps-success) 25%, transparent);
+  }
+  .hps-btn-buy:hover {
+    filter: brightness(1.1);
+  }
+
+  /* Danger button */
+  .hps-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all active:scale-[0.98];
+    border: 1px solid color-mix(in srgb, var(--hps-danger) 40%, transparent);
+    background: color-mix(in srgb, var(--hps-danger) 10%, transparent);
+    color: var(--hps-danger);
+  }
+  .hps-btn-danger:hover {
+    background: color-mix(in srgb, var(--hps-danger) 20%, transparent);
+  }
+
+  /* Text input field */
+  .hps-input {
+    @apply h-12 w-full rounded-xl px-4 text-sm outline-none transition-all;
+    background-color: var(--hps-input-bg);
+    border: 1px solid var(--hps-input-border);
+    color: var(--hps-text);
+  }
+  .hps-input::placeholder {
+    color: var(--hps-text-dim);
+  }
+  .hps-input:focus {
+    border-color: var(--hps-primary);
+    box-shadow: 0 0 0 2px rgba(var(--hps-primary-rgb), 0.2);
+  }
+
+  /* Small pill badge */
+  .hps-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold;
+    border-color: var(--hps-border);
+    color: var(--hps-text-muted);
+  }
+}
+
+/* ===== Animations ===== */
+@keyframes hps-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hps-fade-up {
+  animation: hps-fade-up 0.4s ease both;
+}
+
+@keyframes hps-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.hps-skeleton {
+  animation: hps-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes hps-spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.hps-spin {
+  animation: hps-spin 0.8s linear infinite;
+}
+
+/* Modal animations */
+@keyframes hps-modal-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.hps-modal-backdrop {
+  animation: hps-modal-backdrop-in 0.25s ease both;
+}
+
+@keyframes hps-modal-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.hps-modal-pop {
+  animation: hps-modal-pop-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Drawer animations (right-side sliding panel) */
+@keyframes hps-drawer-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.hps-drawer-backdrop {
+  animation: hps-drawer-backdrop-in 0.25s ease both;
+}
+
+@keyframes hps-drawer-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.hps-drawer-panel {
+  animation: hps-drawer-slide-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Ambient grid + glow background for the storefront */
+.hps-ambient {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, var(--hps-ambient-1), transparent),
+    radial-gradient(ellipse 60% 50% at 100% 100%, var(--hps-ambient-2), transparent),
+    linear-gradient(to bottom, var(--hps-bg), var(--hps-bg));
+}
+
+/* Theme-aware text helpers */
+.text-hps-primary { color: var(--hps-primary); }
+.text-hps-muted { color: var(--hps-text-muted); }
+.text-hps-dim { color: var(--hps-text-dim); }
+.text-hps-success { color: var(--hps-success); }
+.text-hps-danger { color: var(--hps-danger); }
+.border-hps-border { border-color: var(--hps-border); }
+.bg-hps-surface { background-color: var(--hps-surface); }
+.bg-hps-surface-2 { background-color: var(--hps-surface-2); }
+.bg-hps-input { background-color: var(--hps-input-bg); }
+
+/* Theme transition for elements using Tailwind slate classes.
+   We use a transition on color-related properties so the
+   theme switch feels smooth rather than instant. */
+.hps-card,
+.hps-input,
+.hps-btn-primary,
+.hps-btn-outline,
+.hps-btn-buy,
+.hps-btn-danger,
+.hps-badge {
+  transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.3s ease, transform 0.15s ease, filter 0.2s ease;
+}
+
+/* ===== Theme remapping for hardcoded Tailwind color utilities =====
+   Many components use slate and cyan Tailwind classes directly.
+   These overrides remap them to the active theme's CSS variables
+   so every page follows the selected theme without rewriting
+   each component. The body element gets a smooth transition so
+   theme switches feel polished.                                          */
+
+body {
+  background-color: var(--hps-bg);
+  color: var(--hps-text);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Text colors → theme text variables */
+.text-white { color: var(--hps-text); }
+.text-slate-100, .text-slate-200 { color: var(--hps-text); }
+.text-slate-300 { color: var(--hps-text-muted); }
+.text-slate-400 { color: var(--hps-text-muted); }
+.text-slate-500 { color: var(--hps-text-dim); }
+.text-slate-600 { color: var(--hps-text-dim); }
+.text-cyan-300, .text-cyan-400 { color: var(--hps-primary); }
+
+/* Background colors → theme surface variables */
+.bg-slate-950 { background-color: var(--hps-bg) !important; }
+.bg-slate-900 { background-color: var(--hps-surface) !important; }
+.bg-slate-800\/40, .bg-slate-800\/60, .bg-slate-800 {
+  background-color: var(--hps-surface-2) !important;
+}
+.bg-cyan-400\/10, .bg-cyan-400\/15 {
+  background-color: rgba(var(--hps-primary-rgb), 0.12) !important;
+}
+
+/* Borders → theme border variable */
+.border-slate-700, .border-slate-700\/50, .border-slate-700\/60 {
+  border-color: var(--hps-border) !important;
+}
+.border-slate-800 {
+  border-color: var(--hps-border) !important;
+}
+.border-cyan-400\/30, .border-cyan-400\/40, .border-cyan-400\/50 {
+  border-color: rgba(var(--hps-primary-rgb), 0.4) !important;
+}
+.border-cyan-400 {
+  border-color: var(--hps-primary) !important;
+}
+
+/* Accent backgrounds */
+.bg-cyan-400 { background-color: var(--hps-primary) !important; }
+.bg-gradient-to-br.from-cyan-400 {
+  --tw-gradient-from: var(--hps-primary) !important;
+}
+
+/* Hover states for cyan accents */
+.hover\:text-cyan-300:hover, .hover\:text-cyan-400:hover {
+  color: var(--hps-primary);
+}
+.hover\:bg-cyan-400\/10:hover {
+  background-color: rgba(var(--hps-primary-rgb), 0.1);
+}
+.hover\:border-cyan-400\/40:hover, .hover\:border-cyan-400\/50:hover {
+  border-color: rgba(var(--hps-primary-rgb), 0.4);
+}
+
+/* Smooth transition on all themed elements */
+.text-slate-100, .text-slate-200, .text-slate-300, .text-slate-400,
+.text-slate-500, .text-slate-600, .text-white,
+.bg-slate-950, .bg-slate-900, .bg-slate-800,
+.border-slate-700, .border-slate-800,
+.text-cyan-300, .text-cyan-400, .bg-cyan-400 {
+  transition: color 0.4s ease, background-color 0.4s ease, border-color 0.4s ease;
+}
+
+/* Force readable text on themed primary buttons */
+.hps-btn-primary { color: #ffffff; }
+
+/* Ocean (light) theme: primary button text should be dark for contrast */
+[data-hps-theme="ocean"] .hps-btn-primary { color: #ffffff; }
+[data-hps-theme="ocean"] .hps-btn-buy { color: #ffffff; }
